@@ -1,22 +1,15 @@
-import {type ChangeEvent, useEffect} from 'react'
+import {type ChangeEvent, useEffect,useState} from 'react'
 import './App.css'
-import { useState} from "react";
 import {DraftEditor} from "./components/DraftEditor";
-import {loadDraft} from "./utils/draftStorage";
-import {saveDraft} from "./utils/draftStorage";
+import {loadDraft,saveDraft} from "./utils/draftStorage";
+
 
 function App() {
- const[draft,setDraft] = useState('')
+ const[draft,setDraft] = useState(loadDraft)
 
     useEffect(() => {
-      const result=loadDraft()
-        console.log(result)
-      setDraft(result)
-    },[])
-
-    useEffect(()=>{
-        saveDraft(draft);
-    },[draft])
+        saveDraft(draft)
+    }, [draft])
 
     const handleChange=(event:ChangeEvent<HTMLTextAreaElement>):void=>{
      setDraft(event.currentTarget.value)

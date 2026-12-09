@@ -1,6 +1,4 @@
-import {type ChangeEvent, useEffect} from 'react'
-import {saveDraft} from "../utils/draftStorage.ts";
-
+import {type ChangeEvent} from 'react'
 
  type DraftEditorProps={
     draft: string,
@@ -9,8 +7,6 @@ import {saveDraft} from "../utils/draftStorage.ts";
 
  }
 export const DraftEditor=({draft, handleChange,handleClear}:DraftEditorProps)=>{
-
-
 
     return<>
         <textarea  value={draft} onChange={handleChange}/>
