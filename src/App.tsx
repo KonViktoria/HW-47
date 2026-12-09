@@ -18,15 +18,14 @@ function App() {
      setDraft('')
     }
  
-  return (
-    <>
+  return <main className="container">
       <h1>Message Draft</h1>
        <DraftEditor
        draft={draft}
        handleChange={handleChange}
        handleClear={handleClear}/>
-    </>
-  )
+    </main>
+
 }
 
 export default App
