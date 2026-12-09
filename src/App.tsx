@@ -1,20 +1,25 @@
 
 import './App.css'
-import {useState} from "react";
+import { useState} from "react";
+import {DraftEditor} from "./components/DraftEditor";
 
 function App() {
  const[draft,setDraft] = useState('')
 
-    const handleChange=(event:React.ChangeEvent<HTMLTextAreaElement>)=>{
-     setDraft(event.target.value)
+    const handleChange=(value: string)=>{
+     setDraft(value)
+    }
+    const handleClear=()=>{
+     setDraft('')
     }
  
   return (
     <>
       <h1>Message Draft</h1>
-        <textarea value={draft} onChange={handleChange}/>
-        <p>Characters: {draft.length}</p>
-        <button>Clear draft</button>
+       <DraftEditor
+       draft={draft}
+       handleChange={handleChange}
+       handleClear={handleClear}/>
     </>
   )
 }

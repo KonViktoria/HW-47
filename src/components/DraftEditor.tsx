@@ -1,0 +1,16 @@
+
+
+ type DraftEditorProps={
+    draft: string,
+     handleChange: (draft: string) => void,
+     handleClear: () => void,
+
+ }
+export const DraftEditor=({draft, handleChange,handleClear}:DraftEditorProps)=>{
+   return<>
+        <textarea  value={draft} onChange={event=>handleChange(event.target.value)}/>
+        <p>Characters: {draft.length}</p>
+        <button type='button' onClick={handleClear}>Clear draft</button>
+
+   </>
+}
